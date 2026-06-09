@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Workspace — AI-Powered Collaborative Workspace</title>
+  <meta name="description" content="Collaborate at the speed of thought. Aura Workspace combines human creativity with autonomous AI agents in a premium, glassmorphic spatial ecosystem.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  
+  <!-- Decorative background glows -->
+  <div class="blob blob-1" id="blob-1"></div>
+  <div class="blob blob-2" id="blob-2"></div>
+  <div class="blob blob-3" id="blob-3"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar-header" id="main-header">
+    <div class="container navbar-container">
+      <a href="#" class="logo-link" id="nav-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <span class="logo-text">AURA</span>
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#features" class="nav-item-link" id="link-features">Features</a></li>
+          <li><a href="#demo-section" class="nav-item-link" id="link-demo">Workspace Demo</a></li>
+          <li><a href="#pricing" class="nav-item-link" id="link-pricing">Pricing</a></li>
+          <li><a href="#faq" class="nav-item-link" id="link-faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle light/dark theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#newsletter" class="btn btn-primary btn-nav-cta" id="nav-cta-btn">Start Free</a>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-in" id="hero-announcement">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Aura Workspace v2.0 is live</span>
+        </div>
+        
+        <h1 class="hero-title animate-fade-in-up" id="hero-main-title">
+          Where Human Genius Meets <span class="gradient-text">AI Intelligence</span>
+        </h1>
+        
+        <p class="hero-description animate-fade-in-up" id="hero-subtitle">
+          The ultimate spatial, collaborative ecosystem powered by real-time agentic assistants. Streamline workflows, auto-delegate tasks, and collaborate on a glassmorphic spatial canvas.
+        </p>
+        
+        <div class="hero-actions animate-fade-in-up" id="hero-cta-group">
+          <a href="#demo-section" class="btn btn-primary" id="hero-btn-primary">Try Live Simulator</a>
+          <a href="#features" class="btn btn-secondary" id="hero-btn-secondary">
+            <span>Explore Features</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        
+        <div class="hero-stats animate-fade-in" id="hero-stats-panel">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-solved">15M+</span>
+            <span class="stat-lbl">Tasks Handled</span>
+          </div>
+          <div class="stat-item-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-uptime">99.9%</span>
+            <span class="stat-lbl">Server Uptime</span>
+          </div>
+          <div class="stat-item-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-rating">4.9/5</span>
+            <span class="stat-lbl">User Rating</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Premium Hero Interactive Mock UI Illustration -->
+      <div class="hero-visual animate-fade-in" id="hero-visual-card">
+        <div class="glass-card visual-mockup-window">
+          <div class="mockup-header">
+            <div class="mockup-controls">
+              <span class="dot close"></span>
+              <span class="dot minimize"></span>
+              <span class="dot maximize"></span>
+            </div>
+            <div class="mockup-search">
+              <i class="fa-solid fa-lock"></i> aura-workspace.app/canvas
+            </div>
+            <div class="mockup-users" id="mockup-active-users">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar 1" class="avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Avatar 2" class="avatar">
+              <div class="avatar avatar-more" id="avatar-count">+3</div>
+            </div>
+          </div>
+          <div class="mockup-body">
+            <div class="workspace-layout">
+              <!-- Left Sidebar Mock -->
+              <aside class="sidebar-mock">
+                <div class="sidebar-item active"><i class="fa-solid fa-folder"></i> <span>Workspace</span></div>
+                <div class="sidebar-item"><i class="fa-solid fa-brain"></i> <span>AI Config</span></div>
+                <div class="sidebar-item"><i class="fa-solid fa-chart-line"></i> <span>Analytics</span></div>
+                <div class="sidebar-item"><i class="fa-solid fa-gear"></i> <span>Settings</span></div>
+              </aside>
+              <!-- Workspace Grid / Canvas Mock -->
+              <main class="canvas-mock">
+                <div class="canvas-node node-purple float-anim-1">
+                  <div class="node-header">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>UI Design Agent</span>
+                  </div>
+                  <div class="node-content">Generating mockup v3.2...</div>
+                  <div class="node-progress"><div class="progress-bar" style="width: 78%"></div></div>
+                </div>
+                
+                <div class="canvas-node node-teal float-anim-2">
+                  <div class="node-header">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>System Orchestrator</span>
+                  </div>
+                  <div class="node-content">Syncing repository commits</div>
+                  <span class="status-badge status-active">Online</span>
+                </div>
+
+                <div class="canvas-node node-orange float-anim-3">
+                  <div class="node-header">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Marketing Squad</span>
+                  </div>
+                  <div class="node-content">Drafting newsletter emails</div>
+                  <div class="node-avatars">
+                    <span class="mini-avatar"><i class="fa-solid fa-robot"></i></span>
+                    <span class="mini-avatar"><i class="fa-solid fa-user"></i></span>
+                  </div>
+                </div>
+              </main>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Simulator Section -->
+  <section class="demo-section" id="demo-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="demo-title">Experience the Aura Ecosystem</h2>
+        <p class="section-subtitle">Deploy custom AI agents into your pipeline and watch them sync live with your human team.</p>
+      </div>
+
+      <div class="demo-widget-wrapper glass-card">
+        <div class="control-panel">
+          <h3 class="panel-heading">Deploy Interactive Agents</h3>
+          <p class="panel-subheading">Click to toggle agents and test the live collaboration engine below.</p>
+          
+          <div class="agent-toggles">
+            <button class="agent-toggle-btn active" data-agent="designer" id="btn-agent-designer">
+              <span class="btn-icon"><i class="fa-solid fa-palette"></i></span>
+              <span class="btn-label">AI Designer</span>
+              <span class="btn-status-indicator"></span>
+            </button>
+            
+            <button class="agent-toggle-btn active" data-agent="developer" id="btn-agent-developer">
+              <span class="btn-icon"><i class="fa-solid fa-code"></i></span>
+              <span class="btn-label">AI Developer</span>
+              <span class="btn-status-indicator"></span>
+            </button>
+            
+            <button class="agent-toggle-btn" data-agent="copywriter" id="btn-agent-copywriter">
+              <span class="btn-icon"><i class="fa-solid fa-pen-nib"></i></span>
+              <span class="btn-label">AI Copywriter</span>
+              <span class="btn-status-indicator"></span>
+            </button>
+
+            <button class="agent-toggle-btn" data-agent="analyst" id="btn-agent-analyst">
+              <span class="btn-icon"><i class="fa-solid fa-chart-pie"></i></span>
+              <span class="btn-label">AI Analyst</span>
+              <span class="btn-status-indicator"></span>
+            </button>
+          </div>
+          
+          <div class="simulator-log-panel">
+            <h4 class="log-title">System Log</h4>
+            <div class="log-output-container" id="log-output-container">
+              <div class="log-line text-system">[System] Simulator loaded. Ready for agent deployment.</div>
+              <div class="log-line text-purple">[Designer] Initialized design workflow.</div>
+              <div class="log-line text-teal">[Developer] Watching repo main branch.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visualizer-panel">
+          <div class="visualizer-header">
+            <span class="visualizer-title"><i class="fa-solid fa-network-wired"></i> Aura Live Network View</span>
+            <div class="network-pulse"></div>
+          </div>
+          
+          <div class="network-canvas" id="network-canvas">
+            <!-- Central Human Core Node -->
+            <div class="network-node core-node" id="node-core">
+              <div class="node-pulse-ring"></div>
+              <div class="core-avatar">
+                <i class="fa-solid fa-user-astronaut"></i>
+              </div>
+              <span class="node-label">Human Lead (You)</span>
+            </div>
+
+            <!-- Designer Node -->
+            <div class="network-node agent-node purple-node active" id="node-designer">
+              <div class="agent-avatar"><i class="fa-solid fa-palette"></i></div>
+              <span class="node-label">AI Designer</span>
+              <span class="node-activity">Awaiting commands...</span>
+            </div>
+
+            <!-- Developer Node -->
+            <div class="network-node agent-node teal-node active" id="node-developer">
+              <div class="agent-avatar"><i class="fa-solid fa-code"></i></div>
+              <span class="node-label">AI Developer</span>
+              <span class="node-activity">Awaiting commands...</span>
+            </div>
+
+            <!-- Copywriter Node (Initially hidden/inactive) -->
+            <div class="network-node agent-node orange-node" id="node-copywriter">
+              <div class="agent-avatar"><i class="fa-solid fa-pen-nib"></i></div>
+              <span class="node-label">AI Copywriter</span>
+              <span class="node-activity">Dormant</span>
+            </div>
+
+            <!-- Analyst Node (Initially hidden/inactive) -->
+            <div class="network-node agent-node pink-node" id="node-analyst">
+              <div class="agent-avatar"><i class="fa-solid fa-chart-pie"></i></div>
+              <span class="node-label">AI Analyst</span>
+              <span class="node-activity">Dormant</span>
+            </div>
+            
+            <!-- Connection lines svg backdrop -->
+            <svg class="connection-svg" id="connection-svg">
+              <line class="connection-line active" id="line-designer" x1="0" y1="0" x2="0" y2="0"></line>
+              <line class="connection-line active" id="line-developer" x1="0" y1="0" x2="0" y2="0"></line>
+              <line class="connection-line" id="line-copywriter" x1="0" y1="0" x2="0" y2="0"></line>
+              <line class="connection-line" id="line-analyst" x1="0" y1="0" x2="0" y2="0"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="features-title">Engineered for Performance</h2>
+        <p class="section-subtitle">Transform the way your engineering, marketing, and design teams build together.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Card 1 -->
+        <div class="glass-card feature-card" id="feature-card-1">
+          <div class="feature-icon icon-purple">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="feature-name">Cognitive Canvas</h3>
+          <p class="feature-desc">Interactive, zoomable canvas designed for visual spatial organization. Sketch, drag, group, and watch AI build layout modules in real-time.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card feature-card" id="feature-card-2">
+          <div class="feature-icon icon-teal">
+            <i class="fa-solid fa-arrows-spin"></i>
+          </div>
+          <h3 class="feature-name">Autonomous Loop</h3>
+          <p class="feature-desc">Define high-level goals and let AI agents work autonomously in background tasks, reporting back with interactive pull requests and visual proposals.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card feature-card" id="feature-card-3">
+          <div class="feature-icon icon-orange">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="feature-name">Secure Architecture</h3>
+          <p class="feature-desc">Enterprise-grade workspace security with secure context isolation, granular AI token management, and localized dataset permissions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="pricing-title">Flexible Pricing Plans</h2>
+        <p class="section-subtitle">Pick the scale that suits your business. Switch or cancel your subscription at any time.</p>
+      </div>
+
+      <!-- Pricing Switcher Toggle -->
+      <div class="pricing-switcher-wrapper">
+        <span class="switch-label active" id="billing-monthly">Monthly</span>
+        <button class="pricing-toggle-switch" id="pricing-toggle-switch" aria-label="Toggle billing duration">
+          <span class="switch-handle"></span>
+        </button>
+        <span class="switch-label" id="billing-yearly">Yearly <span class="badge-saving">Save 20%</span></span>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div class="pricing-grid">
+        <!-- Pro Card -->
+        <div class="glass-card pricing-card" id="pricing-card-pro">
+          <div class="card-glow-bg"></div>
+          <h3 class="plan-name">Aura Pro</h3>
+          <p class="plan-tagline">Perfect for creative professionals and freelancers.</p>
+          
+          <div class="plan-price-wrapper">
+            <span class="currency">$</span>
+            <span class="price" id="pro-price">29</span>
+            <span class="duration" id="pro-duration">/mo</span>
+          </div>
+
+          <a href="#newsletter" class="btn btn-secondary btn-pricing-cta" id="btn-buy-pro">Get Pro Plan</a>
+
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-circle-check"></i> Unlimited Spatial Canvases</li>
+            <li><i class="fa-solid fa-circle-check"></i> 3 Concurrent Autonomous Agents</li>
+            <li><i class="fa-solid fa-circle-check"></i> 50GB Secure Cloud Storage</li>
+            <li><i class="fa-solid fa-circle-check"></i> Discord Community Access</li>
+            <li><i class="fa-solid fa-circle-check"></i> Standard Integration Syncing</li>
+          </ul>
+        </div>
+
+        <!-- Enterprise Card (Popular) -->
+        <div class="glass-card pricing-card popular-card" id="pricing-card-enterprise">
+          <div class="popular-badge"><i class="fa-solid fa-crown"></i> Most Popular</div>
+          <div class="card-glow-bg"></div>
+          <h3 class="plan-name">Aura Enterprise</h3>
+          <p class="plan-tagline">Engineered for fast-growing startups and agencies.</p>
+          
+          <div class="plan-price-wrapper">
+            <span class="currency">$</span>
+            <span class="price" id="enterprise-price">79</span>
+            <span class="duration" id="enterprise-duration">/mo</span>
+          </div>
+
+          <a href="#newsletter" class="btn btn-primary btn-pricing-cta" id="btn-buy-enterprise">Get Enterprise</a>
+
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-circle-check"></i> Infinite Spatial Canvases</li>
+            <li><i class="fa-solid fa-circle-check"></i> Unlimited Autonomous Agents</li>
+            <li><i class="fa-solid fa-circle-check"></i> 1TB Enterprise Isolation Storage</li>
+            <li><i class="fa-solid fa-circle-check"></i> 24/7 Dedicated Support Engineer</li>
+            <li><i class="fa-solid fa-circle-check"></i> Advanced Integrations & API Access</li>
+            <li><i class="fa-solid fa-circle-check"></i> Custom Fine-Tuned Local Models</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (Accordion) -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-container">
+      <div class="section-header">
+        <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Got questions? We've got answers. If you don't find what you need, contact support.</p>
+      </div>
+
+      <div class="faq-accordion-list">
+        <!-- Accordion 1 -->
+        <div class="glass-card faq-item" id="faq-item-1">
+          <button class="faq-question-btn" id="faq-btn-1">
+            <span>What are Aura AI Agents and how do they work?</span>
+            <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-wrapper" id="faq-ans-1">
+            <div class="faq-answer-content">
+              <p>Aura AI Agents are autonomous virtual workers assigned to your workspaces. Once deployed, you can assign them specific contexts (like coding, designing, writing, or analysis). They process your objectives, interact directly with documents or code repositories, and present live, reviewable solutions on the canvas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="glass-card faq-item" id="faq-item-2">
+          <button class="faq-question-btn" id="faq-btn-2">
+            <span>Does Aura replace slack, Figma, or GitHub?</span>
+            <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-wrapper" id="faq-ans-2">
+            <div class="faq-answer-content">
+              <p>No, Aura integrates directly with Slack, Figma, GitHub, and Jira. Instead of replacing them, Aura syncs communication, commits, and assets onto a single, cohesive spatial whiteboard, allowing AI agents to perform tasks across all these platforms simultaneously.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="glass-card faq-item" id="faq-item-3">
+          <button class="faq-question-btn" id="faq-btn-3">
+            <span>How secure is my proprietary code and data with Aura?</span>
+            <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-wrapper" id="faq-ans-3">
+            <div class="faq-answer-content">
+              <p>Security is our core priority. Aura isolates all workspace directories within a sandboxed virtual system. We do not use your proprietary codes, assets, or data to train foundational models. For Enterprise plan users, we offer fully localized containerization configurations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="glass-card faq-item" id="faq-item-4">
+          <button class="faq-question-btn" id="faq-btn-4">
+            <span>Is there a free trial for teams?</span>
+            <span class="faq-icon-wrapper"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-wrapper" id="faq-ans-4">
+            <div class="faq-answer-content">
+              <p>Yes, all new sign-ups are automatically enrolled in a 14-day free trial of the Aura Pro workspace. No credit card is required to set up your account and start simulating workspaces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Signup (CTA Box) -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-wrapper glass-card">
+        <div class="newsletter-glow-bg"></div>
+        <div class="newsletter-content">
+          <h2 class="newsletter-title" id="newsletter-title-header">Stay Ahead of the Curve</h2>
+          <p class="newsletter-description">Subscribe to our bi-weekly newsletter to get product updates, engineering insights, and first access to new autonomous agent releases.</p>
+          
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="form-group">
+              <label for="newsletter-email" class="sr-only">Email Address</label>
+              <input type="email" id="newsletter-email" class="form-input" placeholder="Enter your email address" required>
+              <button type="submit" class="btn btn-primary btn-submit" id="btn-subscribe">
+                <span>Subscribe</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <div class="validation-message" id="newsletter-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo-link">
+          <div class="logo-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <span class="logo-text">AURA</span>
+        </a>
+        <p class="brand-tagline">Building the spatial environment for future collaborative intelligence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Aura Twitter Account" id="footer-tw"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="Aura GitHub Repository" id="footer-gh"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="Aura Discord Server" id="footer-dc"><i class="fa-brands fa-discord"></i></a>
+          <a href="#" aria-label="Aura LinkedIn Company" id="footer-li"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-column">
+          <h4 class="column-title">Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#demo-section">Workspace Demo</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="column-title">Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Developer API</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">Status Page</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="column-title">Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p class="copyright-text">&copy; 2026 Aura Workspace Technologies Inc. All rights reserved.</p>
+      <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top of landing page">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Local Script File -->
+  <script src="app.js"></script>
+</body>
+</html>
